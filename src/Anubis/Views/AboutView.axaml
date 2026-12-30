@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Anubis.Views.AboutView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Classes="card" MaxWidth="860" HorizontalAlignment="Center" Padding="34,28" Margin="0,10,0,0">
+      <StackPanel Spacing="14" HorizontalAlignment="Stretch">
+        <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+          <Border Width="66" Height="66" CornerRadius="19" Background="{StaticResource GoldGrad}" BoxShadow="0 8 28 0 #59D9A441">
+            <Path Data="M13 2c4.2 0 7 3 7 7 0 3.6-2.6 6.4-6 7.2V20h6v3h-6v9h-3v-9H6v-3h5v-3.8C7.6 15.4 5 12.6 5 9c0-4 3-7 8-7z M9 9.5h8"
+                  Stroke="#1E1608" StrokeThickness="1.8" StrokeJoin="Round" StrokeLineCap="Round" Stretch="Uniform" Width="32" Height="42" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="4">
+            <TextBlock x:Name="AppTitle" FontFamily="{StaticResource FontHead}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource GoldTitleGrad}" />
+            <TextBlock x:Name="AppSubtitle" FontSize="11.5" Foreground="#8FA0B8" />
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="DescText" Classes="soft" TextWrapping="Wrap" TextAlignment="Center" LineHeight="24" MaxWidth="700" HorizontalAlignment="Center" />
+
+        <StackPanel Spacing="8" Margin="0,6,0,0">
+          <Border Classes="inforow">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="VersionLabel" Classes="label" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding VersionText}" FontSize="13" FontWeight="SemiBold" Foreground="#F4D28C" />
+            </Grid>
+          </Border>
+          <Border Classes="inforow">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="LicenseLabel" Classes="label" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="Apache License 2.0" FontSize="13" FontWeight="SemiBold" Foreground="#EDF2FB" />
+            </Grid>
+          </Border>
+          <Border Classes="inforow">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+              <TextBlock x:Name="ComponentsLabel" Classes="label" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="gnirehtet (Rust) v2.5.1 · Android Platform-Tools (adb) · gnirehtet.apk" FontSize="12" Foreground="#DCE5F2" TextWrapping="Wrap" TextAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <Border Classes="inforow">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="LinksLabel" Classes="label" VerticalAlignment="Center" />
+              <Button Grid.Column="1" Classes="small" Click="OnOpenRepo">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Data="M14 4h6v6M20 4l-9 9M19 14v5H5V5h5" Width="13" Height="13" Stretch="Uniform" Stroke="#F4D28C" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+                  <TextBlock x:Name="RepoText" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <Border Classes="divider" />
+        <TextBlock x:Name="FooterText" FontSize="11" Foreground="#8FA0B8" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

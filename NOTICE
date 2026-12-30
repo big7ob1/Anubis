@@ -1,0 +1,15 @@
+Anubis - USB Reverse Tethering Manager
+Copyright (c) 2026 Anubis contributors
+
+This product is built on top of, and bundles unmodified binaries from:
+
+  * Gnirehtet (https://github.com/Genymobile/gnirehtet)
+    Copyright (C) 2017-2021 Genymobile, licensed under the Apache License 2.0.
+    Bundled files: gnirehtet.exe (Rust build), gnirehtet.apk
+
+  * Android SDK Platform-Tools (https://developer.android.com/tools/releases/platform-tools)
+    Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+    Bundled files: adb.exe, AdbWinApi.dll, AdbWinUsbApi.dll
+
+Anubis is an independent project and is not affiliated with or endorsed by
+Genymobile or Google.

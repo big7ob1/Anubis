@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Anubis.Views.WirelessWindow"
+        Title="Wireless ADB"
+        Width="480" Height="600" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B1322"
+        FontFamily="{StaticResource FontBody}">
+  <Border Padding="26,22">
+    <StackPanel Spacing="10">
+      <TextBlock x:Name="TitleText" FontFamily="{StaticResource FontHead}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource GoldTitleGrad}" />
+      <TextBlock x:Name="SubText" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+
+      <Border Classes="divider" Margin="0,6,0,2" />
+      <TextBlock x:Name="PairLabel" Classes="h3" />
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <TextBox x:Name="PairAddrBox" Watermark="192.168.1.5:37000" />
+        <TextBox Grid.Column="1" x:Name="PairCodeBox" Width="120" Watermark="123456" />
+      </Grid>
+      <Button x:Name="PairBtn" Classes="small" HorizontalAlignment="Left" Click="OnPair">
+        <TextBlock x:Name="PairBtnText" />
+      </Button>
+
+      <Border Classes="divider" Margin="0,6,0,2" />
+      <TextBlock x:Name="ConnectLabel" Classes="h3" />
+      <TextBox x:Name="ConnectAddrBox" Watermark="192.168.1.5:5555" />
+      <Button x:Name="ConnectBtn" Classes="small accent" HorizontalAlignment="Left" Click="OnConnect">
+        <TextBlock x:Name="ConnectBtnText" Foreground="#1B1305" FontWeight="Bold" />
+      </Button>
+
+      <Border Classes="divider" Margin="0,6,0,2" />
+      <TextBlock x:Name="HintText" Classes="muted" FontSize="11.5" TextWrapping="Wrap" LineHeight="19" />
+      <TextBlock x:Name="StatusText" FontSize="12.5" TextWrapping="Wrap" Foreground="#9DF0CF" MinHeight="20" />
+      <Button Classes="small" HorizontalAlignment="Center" Click="OnClose" Margin="0,6,0,0">
+        <TextBlock x:Name="CloseBtnText" />
+      </Button>
+    </StackPanel>
+  </Border>
+</Window>

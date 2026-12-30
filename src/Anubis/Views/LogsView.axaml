@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Anubis.Views.LogsView">
+  <Border Classes="card" Padding="26,20">
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="TitleText" Classes="pageTitle" />
+          <TextBlock x:Name="SubText" Classes="muted" FontSize="12.5" TextWrapping="Wrap" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="small" Click="OnExport" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Path Data="M12 3v12M8 11l4 4 4-4M4 20h16" Width="15" Height="15" Stretch="Uniform" Stroke="#F4D28C" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+            <TextBlock x:Name="ExportText" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <TextBlock Grid.Row="1" Text="{Binding LogExportInfo}" FontSize="11.5" Foreground="#9DF0CF" TextWrapping="Wrap" IsVisible="{Binding LogExportInfo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+      <Border Grid.Row="2" Background="#99070D1A" BorderBrush="#1F8FA0B8" BorderThickness="1" CornerRadius="16" Padding="8">
+        <Grid>
+          <TextBlock x:Name="EmptyText" Classes="muted" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoLogs}" />
+          <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding !NoLogs}">
+            <ItemsControl ItemsSource="{Binding Logs}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="Auto,Auto,*" Margin="10,6">
+                    <Ellipse Width="6" Height="6" Fill="{Binding Dot}" VerticalAlignment="Center" Margin="0,4,0,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding Time}" FontSize="11" Foreground="#7F93B0" Margin="8,0,10,0" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="2" Text="{Binding Text}" FontSize="12" Foreground="{Binding TextBrush}" TextWrapping="Wrap" LineHeight="19" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>
