@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>Anubis</AssemblyName>
+    <RootNamespace>Anubis</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\anubis.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <Product>Anubis</Product>
+    <Company>Anubis</Company>
+    <Description>Arabic/English USB reverse tethering manager for Windows 11, built on gnirehtet.</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Anubis.Core\Anubis.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\Embedded\**" />
+  </ItemGroup>
+
+  <!-- Upstream binaries embedded only when present (fetched by scripts/prepare-embedded.ps1 at build time). -->
+  <ItemGroup Condition="Exists('Assets\Embedded\win-x64\adb.exe')">
+    <EmbeddedResource Include="Assets\Embedded\win-x64\adb.exe" LogicalName="Anubis.Embedded.adb.exe" />
+    <EmbeddedResource Include="Assets\Embedded\win-x64\AdbWinApi.dll" LogicalName="Anubis.Embedded.AdbWinApi.dll" />
+    <EmbeddedResource Include="Assets\Embedded\win-x64\AdbWinUsbApi.dll" LogicalName="Anubis.Embedded.AdbWinUsbApi.dll" />
+    <EmbeddedResource Include="Assets\Embedded\win-x64\gnirehtet.exe" LogicalName="Anubis.Embedded.gnirehtet.exe" />
+    <EmbeddedResource Include="Assets\Embedded\win-x64\gnirehtet.apk" LogicalName="Anubis.Embedded.gnirehtet.apk" />
+  </ItemGroup>
+</Project>

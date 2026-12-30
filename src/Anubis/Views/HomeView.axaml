@@ -1,0 +1,311 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Anubis.Controls"
+             x:Class="Anubis.Views.HomeView">
+  <Grid ColumnDefinitions="300,*,370" ColumnSpacing="16">
+
+    <!-- ============ right column (RTL start): device + PC + info ============ -->
+    <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*" RowSpacing="14">
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+              <Path Data="M9 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z M10.5 18.5h3"
+                    Width="16" Height="16" Stretch="Uniform" Stroke="#D9A441" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+              <TextBlock x:Name="DeviceHeader" Classes="h2" />
+            </StackPanel>
+            <Border Grid.Column="1" Classes="pill" Classes.ok="{Binding DevTagGreen}" Classes.warn="{Binding DevTagAmber}" Classes.red="{Binding DevTagRed}" Classes.gray="{Binding DevTagGray}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse Classes="dot" />
+                <TextBlock Text="{Binding DeviceTagText}" />
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+            <Border Width="62" Height="106" CornerRadius="15" Background="#FF16263F" BorderBrush="#80F4D28C" BorderThickness="1.5" BoxShadow="0 12 26 0 #99000000">
+              <Border BorderBrush="#FF060B14" BorderThickness="3" CornerRadius="14">
+                <Viewbox Width="42" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Canvas Width="24" Height="24">
+                    <Path Data="M5.5 11.5a6.5 5 0 0 1 13 0H5.5z" Fill="#34D399" />
+                    <Path Data="M5.5 13h13a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-5A1.5 1.5 0 0 1 5.5 13z" Fill="#34D399" />
+                    <Path Data="M8.5 7L7 4.8M15.5 7l1.5-2.2" Stroke="#34D399" StrokeThickness="1.6" StrokeLineCap="Round" />
+                    <Ellipse Canvas.Left="8.6" Canvas.Top="8.3" Width="1.9" Height="1.9" Fill="#0A1322" />
+                    <Ellipse Canvas.Left="13.5" Canvas.Top="8.3" Width="1.9" Height="1.9" Fill="#0A1322" />
+                  </Canvas>
+                </Viewbox>
+              </Border>
+            </Border>
+
+            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+              <TextBlock Text="{Binding DeviceName}" FontFamily="{StaticResource FontHead}" FontSize="19" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding DeviceMeta}" FontSize="11.5" Foreground="#B9C7DB" TextWrapping="Wrap" LineHeight="18" />
+              <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" IsVisible="{Binding DeviceTagsVisible}">
+                <Border Classes="pill sm" Classes.ok="{Binding Tag1Ok}" Classes.warn="{Binding Tag1Warn}">
+                  <TextBlock Text="{Binding Tag1Text}" />
+                </Border>
+                <Border Classes="pill sm ok" IsVisible="{Binding TagVpnVisible}">
+                  <TextBlock x:Name="VpnTagText" />
+                </Border>
+                <Border Classes="pill sm cyan" IsVisible="{Binding TagWirelessVisible}">
+                  <TextBlock x:Name="WirelessTagText" />
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+
+          <Button Classes="small" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnWirelessClick">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Data="M2.5 9a14 14 0 0 1 19 0 M5.5 12.5a9.5 9.5 0 0 1 13 0 M8.8 16a5 5 0 0 1 6.4 0 M12 19.5h.01" Width="16" Height="16" Stretch="Uniform" Stroke="#9BDFFC" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+              <TextBlock x:Name="WirelessBtnText" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <StackPanel Spacing="8" IsVisible="{Binding ShowDevicePicker}">
+            <TextBlock x:Name="PickHint" Classes="muted" />
+            <ItemsControl ItemsSource="{Binding DeviceChoices}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Classes="small" Margin="0,0,0,6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnPickDevice" CommandParameter="{Binding Serial}">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5" />
+                      <TextBlock Text="{Binding Subtitle}" Classes="muted" FontSize="10.5" />
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Row="1" Classes="card" Padding="12,14">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+          <Border Width="40" Height="40" CornerRadius="13" Background="#1A38BDF8" BorderBrush="#4D38BDF8" BorderThickness="1">
+            <Path Data="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 16H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 4z M8.5 20.5h7M12 16.5v4"
+                  Width="20" Height="20" Stretch="Uniform" Stroke="#7DD3FC" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="{Binding PcName}" FontSize="13" FontWeight="Bold" Foreground="#E8EEF9" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding PcMeta}" FontSize="11" Foreground="#8FA0B8" />
+          </StackPanel>
+          <Border Grid.Column="2" Classes="pill sm" Classes.ok="{Binding PcOnline}" Classes.warn="{Binding !PcOnline}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Ellipse Classes="dot" />
+              <TextBlock Text="{Binding PcTagText}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="2" Classes="card" Padding="18,12,18,10">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v5M12 7.6v.4" Width="16" Height="16" Stretch="Uniform" Stroke="#D9A441" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock x:Name="InfoTitleText" Classes="h3" />
+          </StackPanel>
+
+          <StackPanel Spacing="6" Margin="0,10,0,0">
+            <Border Classes="inforow">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="InfoDeviceLabel" Classes="label" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding InfoDeviceName}" FontSize="12.5" FontWeight="SemiBold" Foreground="#EDF2FB" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <Border Classes="inforow">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="InfoDataLabel" Classes="label" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding InfoData}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F4D28C" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <Border Classes="inforow">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="InfoPortLabel" Classes="label" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding InfoPortValue}" FontSize="12.5" FontWeight="SemiBold" Foreground="#EDF2FB" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <Border Classes="inforow">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding Row4Label}" Classes="label" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding Row4Value}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F7C97A" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <Border Classes="divider" />
+          <TextBlock x:Name="EventsTitleText" FontSize="11" FontWeight="SemiBold" Foreground="#8FA0B8" />
+          <StackPanel Margin="0,6,0,0" Spacing="3" IsVisible="{Binding HasEvents}">
+            <ItemsControl ItemsSource="{Binding Events}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,2">
+                    <Ellipse Width="5" Height="5" Fill="{Binding Dot}" VerticalAlignment="Center" Margin="0,0,0,1" />
+                    <TextBlock Grid.Column="1" Text="{Binding Time}" FontSize="10" Foreground="#7F93B0" Margin="6,0,8,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Text}" FontSize="10.5" Foreground="#A8B8CF" TextWrapping="Wrap" LineHeight="17" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          <TextBlock x:Name="NoEventsText" Classes="muted" FontSize="10.5" Margin="0,8,0,0" IsVisible="{Binding NoEvents}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ============ center hero ============ -->
+    <Border Grid.Column="1" Classes="card" Padding="16,10,16,14">
+      <Grid RowDefinitions="*,Auto,Auto">
+        <Grid Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="400" Height="400">
+          <controls:StatusRing Variant="{Binding RingVariant}" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5" Margin="0,92,0,0" MaxWidth="280">
+            <TextBlock Text="{Binding StateTitle}" FontFamily="{StaticResource FontHead}" FontSize="24" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding StateTitleBrush}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding StateSubtitle}" FontSize="12.5" Foreground="#C4D2E4" TextAlignment="Center" TextWrapping="Wrap" LineHeight="20" />
+            <Border Classes="pill" HorizontalAlignment="Center" IsVisible="{Binding IsTimerVisible}" Margin="0,6,0,0" Padding="9,20">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding TimerText}" FontSize="18" FontWeight="Bold" Foreground="#F4D28C" LetterSpacing="1.2" />
+                <TextBlock x:Name="TimerLabel" VerticalAlignment="Center" FontSize="10.5" Foreground="#8FA0B8" />
+              </StackPanel>
+            </Border>
+            <Border Classes="pill amber" HorizontalAlignment="Center" IsVisible="{Binding IsPulseVisible}" Margin="0,6,0,0" Padding="9,20">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Width="7" Height="7" Fill="#F4B740" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding PulseText}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0" IsVisible="{Binding ShowSteps}">
+          <Border Background="#1634D399" BorderBrush="#4834D399" BorderThickness="1" CornerRadius="13" Padding="9,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Width="21" Height="21" CornerRadius="11" Background="#3834D399" VerticalAlignment="Center">
+                <TextBlock Text="✓" FontSize="10" FontWeight="Bold" Foreground="#5EE8B5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock x:Name="Step1Text" FontSize="10.5" Foreground="#A9E9D0" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Background="#1AD9A441" BorderBrush="#80F4B740" BorderThickness="1" CornerRadius="13" Padding="9,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Width="21" Height="21" CornerRadius="11" Background="#D9A441" VerticalAlignment="Center">
+                <TextBlock Text="2" FontSize="10.5" FontWeight="Bold" Foreground="#1B1305" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock x:Name="Step2Text" FontSize="10.5" Foreground="#F7D48E" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Background="#8C09101E" BorderBrush="#218FA0B8" BorderThickness="1" CornerRadius="13" Padding="9,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Width="21" Height="21" CornerRadius="11" Background="#298FA0B8" VerticalAlignment="Center">
+                <TextBlock Text="3" FontSize="10.5" FontWeight="Bold" Foreground="#B9C7DB" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock x:Name="Step3Text" FontSize="10.5" Foreground="#9FB0C8" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="pill" HorizontalAlignment="Center" Margin="0,14,0,0" Padding="10,20" MaxWidth="540">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.5C7.9 19.3 5 15.4 5 11V6l7-3z M9 12l2.2 2.2L15.2 10"
+                  Width="15" Height="15" Stretch="Uniform" Stroke="#7DD3FC" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding HeroNote}" FontSize="11.5" Foreground="#A9BBD2" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ============ left column: speeds + chart + checks ============ -->
+    <Grid Grid.Column="2" RowDefinitions="Auto,*,Auto" RowSpacing="14">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+        <Border Classes="card" Padding="15,13,15,10">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="2">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="M12 4v14M6 12l6 6 6-6" Width="14" Height="14" Stretch="Uniform" Stroke="#7DD3FC" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+              <TextBlock x:Name="SpeedDownLabel" FontSize="11.5" Foreground="#8FA0B8" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="{Binding DownValue}" FontSize="29" FontWeight="Bold" Foreground="#7DD3FC" />
+              <TextBlock Text="{Binding DownUnit}" FontSize="11.5" Foreground="#8FA0B8" VerticalAlignment="Bottom" Margin="0,0,0,3" />
+            </StackPanel>
+            <controls:Sparkline Grid.Row="2" Height="34" FlowDirection="LeftToRight" LineColor="#38BDF8" Values="{Binding DownSpark}" Margin="0,4,0,0" />
+          </Grid>
+        </Border>
+        <Border Grid.Column="1" Classes="card" Padding="15,13,15,10">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="2">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="M12 20V6M6 12l6-6 6 6" Width="14" Height="14" Stretch="Uniform" Stroke="#F4D28C" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+              <TextBlock x:Name="SpeedUpLabel" FontSize="11.5" Foreground="#8FA0B8" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="{Binding UpValue}" FontSize="29" FontWeight="Bold" Foreground="#F4D28C" />
+              <TextBlock Text="{Binding UpUnit}" FontSize="11.5" Foreground="#8FA0B8" VerticalAlignment="Bottom" Margin="0,0,0,3" />
+            </StackPanel>
+            <controls:Sparkline Grid.Row="2" Height="34" FlowDirection="LeftToRight" LineColor="#F4D28C" Values="{Binding UpSpark}" Margin="0,4,0,0" />
+          </Grid>
+        </Border>
+      </Grid>
+
+      <Border Grid.Row="1" Classes="card" Padding="18,14,18,10">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Data="M4 19V5M4 19h16 M7 15l4-5 3.5 3L19 7" Width="16" Height="16" Stretch="Uniform" Stroke="#D9A441" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+              <TextBlock x:Name="ChartTitleText" Classes="h2" FontSize="14.5" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Border Width="9" Height="9" CornerRadius="3" Background="#38BDF8" VerticalAlignment="Center" />
+                <TextBlock x:Name="LegendDownText" FontSize="11" Foreground="#A9BBD2" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Border Width="9" Height="9" CornerRadius="3" Background="#D9A441" VerticalAlignment="Center" />
+                <TextBlock x:Name="LegendUpText" FontSize="11" Foreground="#A9BBD2" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+
+          <Grid Grid.Row="1" Margin="0,6,0,0" MinHeight="120">
+            <controls:TrafficChart FlowDirection="LeftToRight" Samples="{Binding Samples}" IsVisible="{Binding !ChartEmpty}" />
+            <StackPanel IsVisible="{Binding ChartEmpty}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="230">
+              <Path Data="M3 17l4.5-6 4 3.5L16 8l5 6.5 M3 21h18" Width="42" Height="42" Stretch="Uniform" Stroke="#4D6A8E" StrokeThickness="1.4" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" />
+              <TextBlock x:Name="ChartEmptyText" FontSize="11.5" Foreground="#7E92AE" TextAlignment="Center" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+
+          <Grid Grid.Row="2" ColumnDefinitions="*,*,*,Auto" Margin="44,4,10,0" FlowDirection="LeftToRight">
+            <TextBlock Text="00:00" FontSize="10" Foreground="#7E92AE" />
+            <TextBlock Grid.Column="1" Text="01:00" FontSize="10" Foreground="#7E92AE" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="02:00" FontSize="10" Foreground="#7E92AE" HorizontalAlignment="Center" />
+            <TextBlock Grid.Column="3" x:Name="NowLabel" FontSize="10" Foreground="#7E92AE" HorizontalAlignment="Right" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="2" Classes="card" Padding="16,12,16,6">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Path Data="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.5C7.9 19.3 5 15.4 5 11V6l7-3z M9 12l2.2 2.2L15.2 10" Width="15" Height="15" Stretch="Uniform" Stroke="#D9A441" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock x:Name="ChecksTitleText" Classes="h3" FontSize="13.5" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding QuickChecks}" Margin="0,9,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{Binding Bg}" BorderBrush="{Binding Border}" BorderThickness="1" CornerRadius="11" Padding="9,7" Margin="0,0,0,7">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Width="18" Height="18" CornerRadius="9" Background="{Binding GlyphBg}" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Glyph}" FontSize="10" FontWeight="Bold" Foreground="{Binding Fg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{Binding Title}" FontSize="11.5" Foreground="{Binding Fg}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

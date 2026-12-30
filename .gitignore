@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+
+# Downloaded tools (fetched at build time by scripts/prepare-embedded.ps1)
+src/Anubis/Assets/Embedded/
+# Local development tool binaries
+tools-cache/
+tools-cache-dev/
+tools-dev/
+
+# Local stuff
+.idea/
+*.log

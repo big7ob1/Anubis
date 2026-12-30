@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Anubis.Views.DiagnosticsView">
+  <Border Classes="card" Padding="26,20">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="TitleText" Classes="pageTitle" />
+          <TextBlock x:Name="SubText" Classes="muted" FontSize="12.5" TextWrapping="Wrap" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="small accent" Click="OnRefresh" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Path Data="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" Width="15" Height="15" Stretch="Uniform" Stroke="#1B1305" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+            <TextBlock x:Name="RefreshText" Foreground="#1B1305" FontWeight="Bold" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="10">
+          <ItemsControl ItemsSource="{Binding Diagnostics}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{Binding Bg}" BorderBrush="{Binding Border}" BorderThickness="1" CornerRadius="16" Padding="14,12" Margin="0,0,0,10">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{Binding GlyphBg}" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Glyph}" FontSize="16" FontWeight="Bold" Foreground="{Binding Fg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                      <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Bold" Foreground="#F1E6CC" />
+                      <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="#A9BBD2" TextWrapping="Wrap" LineHeight="19" />
+                    </StackPanel>
+                    <Border Grid.Column="2" Background="{Binding GlyphBg}" CornerRadius="99" Padding="5,11" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Fg}" />
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="FooterHint" Classes="muted" Margin="2,0,0,4" />
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>

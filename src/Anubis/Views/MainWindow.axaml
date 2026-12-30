@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Anubis.Controls"
+        x:Class="Anubis.Views.MainWindow"
+        Title="Anubis"
+        Width="1500" Height="940" MinWidth="1280" MinHeight="800"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/anubis.ico"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="0"
+        Background="#070C17"
+        FontFamily="{StaticResource FontBody}">
+  <Grid x:Name="RootGrid" RowDefinitions="62,*,Auto,Auto" Margin="26,14,26,10">
+    <controls:AnubisBackground Grid.RowSpan="4" />
+
+    <!-- top bar -->
+    <Grid x:Name="TopBar" Grid.Row="0" ColumnDefinitions="*,Auto" Background="Transparent" PointerPressed="OnTopBarPointerPressed">
+      <StackPanel Orientation="Horizontal" Spacing="13" VerticalAlignment="Center">
+        <Border Width="48" Height="48" CornerRadius="14" Background="{StaticResource GoldGrad}" BoxShadow="0 6 22 0 #59D9A441">
+          <Path Data="M13 2c4.2 0 7 3 7 7 0 3.6-2.6 6.4-6 7.2V20h6v3h-6v9h-3v-9H6v-3h5v-3.8C7.6 15.4 5 12.6 5 9c0-4 3-7 8-7z M9 9.5h8"
+                Stroke="#1E1608" StrokeThickness="1.8" StrokeJoin="Round" StrokeLineCap="Round"
+                Stretch="Uniform" Width="23" Height="30" />
+        </Border>
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Classes="h1" Text="{Binding BrandTitle}" />
+          <TextBlock Text="{Binding BrandSubtitle}" FontSize="9.5" LetterSpacing="1.1" Foreground="#8FA0B8" FontWeight="Medium" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <Border Classes="pill" Classes.ok="{Binding TopIsOk}" Classes.warn="{Binding TopIsWarn}" Classes.error="{Binding TopIsError}">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Ellipse Classes="dot" />
+            <TextBlock Text="{Binding TopPillText}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="pill">
+          <TextBlock Text="{Binding VersionText}" />
+        </Border>
+        <Button Classes="icon" Click="OnGearClick" ToolTip.Tip="Settings">
+          <Path Data="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.02A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.02c.14.61.7 1.02 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51.94z"
+                Width="17" Height="17" Stretch="Uniform" Stroke="#D8C08C" StrokeThickness="1.7" StrokeJoin="Round" />
+        </Button>
+        <StackPanel Orientation="Horizontal" Spacing="7" Margin="4,0,0,0">
+          <Button Classes="wbtn" Click="OnMinClick">
+            <Path Data="M5 12h14" Width="13" Height="13" Stretch="Uniform" Stroke="#A9B8CE" StrokeThickness="1.9" StrokeLineCap="Round" />
+          </Button>
+          <Button Classes="wbtn" Click="OnMaxClick">
+            <Path Data="M6.5 6.5h11v11h-11z" Width="13" Height="13" Stretch="Uniform" Stroke="#A9B8CE" StrokeThickness="1.8" StrokeJoin="Round" />
+          </Button>
+          <Button Classes="wbtn close" Click="OnCloseClick">
+            <Path Data="M6 6l12 12M18 6L6 18" Width="12" Height="12" Stretch="Uniform" Stroke="#FF9C9C" StrokeThickness="1.9" StrokeLineCap="Round" />
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+
+    <!-- pages -->
+    <ContentControl x:Name="PageHost" Grid.Row="1" Margin="0,12,0,0" />
+
+    <!-- bottom dock -->
+    <Border Grid.Row="2" Height="84" CornerRadius="26" Background="{StaticResource DockGrad}" BorderBrush="#3AD9A441" BorderThickness="1" Padding="11" BoxShadow="0 22 44 -18 #D9000000">
+      <Grid ColumnDefinitions="1.5*,*,*,*,*,*" ColumnSpacing="10">
+        <Button x:Name="PrimaryBtn" Grid.Column="0" Classes="primary" Click="OnPrimaryClick">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Path x:Name="PrimaryIcon" Data="M7 4v5M17 4v5M6 9h12v3a6 6 0 0 1-12 0V9zM12 18v3" Width="19" Height="19" Stretch="Uniform" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock x:Name="PrimaryText" Text="{Binding PrimaryText}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Grid.Column="1" Classes="dock" Click="OnNavDiagnostics">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M3 13h4l2.2-5 4 10 2.4-5H21" Width="19" Height="19" Stretch="Uniform" Stroke="#D9B56A" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock Text="{Binding DockTroubleshoot}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Grid.Column="2" Classes="dock" Click="OnNavLogs">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M4 20V10M10 20V4M16 20v-7M21 20H3" Width="18" Height="18" Stretch="Uniform" Stroke="#D9B56A" StrokeThickness="1.9" StrokeLineCap="Round" />
+            <TextBlock Text="{Binding DockLogs}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Grid Grid.Column="3">
+          <Button Classes="dock" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="OnNavSettings">
+            <StackPanel Orientation="Horizontal" Spacing="9">
+              <Path Data="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.02A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.02c.14.61.7 1.02 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51.94z"
+                    Width="18" Height="18" Stretch="Uniform" Stroke="#D9B56A" StrokeThickness="1.7" StrokeJoin="Round" />
+              <TextBlock Text="{Binding DockSettings}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Border IsVisible="{Binding HasUpdateBadge}" Background="#F87171" CornerRadius="99" MinWidth="18" Height="18" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,5,5,0" BoxShadow="0 0 10 0 #80F87171">
+            <TextBlock Text="!" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </Grid>
+
+        <Button Grid.Column="4" Classes="dock" Click="OnNavHelp">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.2 9a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1-1.5 2M12 16.8v.3" Width="18" Height="18" Stretch="Uniform" Stroke="#D9B56A" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock Text="{Binding DockHelp}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Grid.Column="5" Classes="dock" Click="OnNavAbout">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Path Data="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v5M12 7.6v.4" Width="18" Height="18" Stretch="Uniform" Stroke="#D9B56A" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round" />
+            <TextBlock Text="{Binding DockAbout}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- footer -->
+    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="6,8,6,0">
+      <TextBlock Text="{Binding FooterLeft}" FontSize="10.5" Foreground="#6F82A0" TextTrimming="CharacterEllipsis" />
+      <TextBlock Grid.Column="1" Text="{Binding FooterRight}" FontSize="10.5" Foreground="#6F82A0" Margin="16,0,0,0" />
+    </Grid>
+  </Grid>
+</Window>

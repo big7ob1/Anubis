@@ -1,0 +1,136 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Anubis.Views.SettingsView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="980" HorizontalAlignment="Center" Spacing="14" Margin="0,0,0,8">
+      <TextBlock x:Name="TitleText" Classes="pageTitle" Margin="4,0,0,0" />
+
+      <!-- general -->
+      <Border Classes="card" Padding="24,18">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="GeneralHeading" Classes="h2" Margin="0,0,0,6" />
+
+          <Grid ColumnDefinitions="*,Auto" Margin="0,6">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelLanguage}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescLanguage}" Classes="muted" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+              <RadioButton GroupName="lang" Content="العربية" IsChecked="{Binding SettingsVM.IsArabic, Mode=TwoWay}" Foreground="#EAF0FA" />
+              <RadioButton GroupName="lang" Content="English" IsChecked="{Binding SettingsVM.IsEnglish, Mode=TwoWay}" Foreground="#EAF0FA" />
+            </StackPanel>
+          </Grid>
+          <Border Classes="divider" />
+
+          <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelAutoConnect}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescAutoConnect}" Classes="muted" MaxWidth="640" TextWrapping="Wrap" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding SettingsVM.AutoConnect, Mode=TwoWay}" OnContent="" OffContent="" VerticalAlignment="Center" />
+          </Grid>
+          <Border Classes="divider" />
+
+          <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelAutoUpdate}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescAutoUpdate}" Classes="muted" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding SettingsVM.AutoCheckUpdates, Mode=TwoWay}" OnContent="" OffContent="" VerticalAlignment="Center" />
+          </Grid>
+          <Border Classes="divider" />
+
+          <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelStartup}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescStartup}" Classes="muted" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding SettingsVM.StartWithWindows, Mode=TwoWay}" OnContent="" OffContent="" VerticalAlignment="Center" />
+          </Grid>
+          <Border Classes="divider" />
+
+          <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelTray}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescTray}" Classes="muted" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding SettingsVM.MinimizeToTray, Mode=TwoWay}" OnContent="" OffContent="" VerticalAlignment="Center" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- advanced -->
+      <Border Classes="card" Padding="24,18">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="AdvancedHeading" Classes="h2" Margin="0,0,0,6" />
+          <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelPort}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescPort}" Classes="muted" />
+            </StackPanel>
+            <TextBox Grid.Column="1" Width="130" Text="{Binding SettingsVM.PortText, Mode=TwoWay}" VerticalAlignment="Center" />
+          </Grid>
+          <Border Classes="divider" />
+          <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding SettingsVM.LabelDns}" FontSize="13.5" FontWeight="SemiBold" Foreground="#E8EEF9" />
+              <TextBlock Text="{Binding SettingsVM.DescDns}" Classes="muted" />
+            </StackPanel>
+            <TextBox Grid.Column="1" Width="200" Text="{Binding SettingsVM.DnsText, Mode=TwoWay}" VerticalAlignment="Center" Watermark="8.8.8.8" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- updates -->
+      <Border Classes="card" Padding="24,18">
+        <StackPanel Spacing="10">
+          <TextBlock x:Name="UpdatesHeading" Classes="h2" />
+
+          <Border Background="#9909101E" BorderBrush="#268FA0B8" BorderThickness="1" CornerRadius="14" Padding="16,12">
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding SettingsVM.LabelUpdateCurrent}" Classes="label" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding SettingsVM.CurrentVersionText}" FontSize="14" FontWeight="Bold" Foreground="#F4D28C" />
+              </Grid>
+              <Border Classes="divider" Margin="0,4,0,2" />
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="UpdateStatusText" Text="{Binding SettingsVM.StatusText}" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Classes.ok="{Binding SettingsVM.StatusIsOk}" Classes.err="{Binding SettingsVM.StatusIsError}" Classes.avail="{Binding SettingsVM.StatusIsAvailable}" />
+                <Button Grid.Column="1" Classes="small accent" Click="OnCheckUpdates" IsEnabled="{Binding SettingsVM.CanCheck}" Margin="12,0,0,0">
+                  <StackPanel Orientation="Horizontal" Spacing="7">
+                    <Path Data="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" Width="14" Height="14" Stretch="Uniform" Stroke="#1B1305" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding SettingsVM.ButtonCheckUpdates}" Foreground="#1B1305" FontWeight="Bold" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding SettingsVM.Progress}" IsVisible="{Binding SettingsVM.ProgressVisible}" Height="8" Foreground="#D9A441" Background="#22304A" CornerRadius="4" Margin="0,4,0,0" />
+
+              <!-- available release -->
+              <StackPanel Spacing="8" IsVisible="{Binding SettingsVM.HasUpdate}" Margin="0,6,0,0">
+                <Border Background="#1AD9A441" BorderBrush="#66D9A441" BorderThickness="1" CornerRadius="12" Padding="14,10">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding SettingsVM.MetaText}" FontSize="11.5" Foreground="#F7D9A0" />
+                    <TextBlock Text="{Binding SettingsVM.NotesText}" FontSize="12" Foreground="#CFDBEB" TextWrapping="Wrap" LineHeight="20" MaxHeight="150" />
+                  </StackPanel>
+                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Button Classes="small accent" Click="OnInstallUpdate" IsEnabled="{Binding SettingsVM.CanInstall}">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <Path Data="M12 3v12M7.5 11.5L12 16l4.5-4.5 M4 20h16" Width="14" Height="14" Stretch="Uniform" Stroke="#1B1305" StrokeThickness="2.2" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" />
+                      <TextBlock Text="{Binding SettingsVM.ButtonInstallUpdate}" Foreground="#1B1305" FontWeight="Bold" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Classes="small" Click="OnOpenRelease">
+                    <TextBlock Text="{Binding SettingsVM.ButtonOpenRelease}" VerticalAlignment="Center" />
+                  </Button>
+                </StackPanel>
+                <TextBlock Text="{Binding SettingsVM.LabelUpdatePortable}" FontSize="11" Foreground="#8FA0B8" TextWrapping="Wrap" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
